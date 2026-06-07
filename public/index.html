@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SuaraNada — Upload & Streaming Lagu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <div class="logo">
+      <i class="ti ti-music"></i>
+      <span>SuaraNada</span>
+    </div>
+    <div class="nav-center">
+      <div class="search-box">
+        <i class="ti ti-search"></i>
+        <input type="text" id="search-input" placeholder="Cari lagu atau artis..." />
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="btn-upload-nav" id="btn-open-upload">
+        <i class="ti ti-upload"></i>
+        <span>Upload</span>
+      </button>
+      <button class="btn-menu-mobile" id="btn-menu" aria-label="Menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-section">
+        <div class="sidebar-item active" data-genre="Semua">
+          <i class="ti ti-home"></i><span>Beranda</span>
+        </div>
+        <div class="sidebar-item" data-genre="Semua" data-sort="plays">
+          <i class="ti ti-trending-up"></i><span>Trending</span>
+        </div>
+        <div class="sidebar-item" id="btn-sidebar-upload">
+          <i class="ti ti-upload"></i><span>Upload Lagu</span>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Genre</div>
+        <div class="sidebar-item" data-genre="Pop"><i class="ti ti-music"></i><span>Pop</span></div>
+        <div class="sidebar-item" data-genre="R&B"><i class="ti ti-heart"></i><span>R&B / Soul</span></div>
+        <div class="sidebar-item" data-genre="Rock"><i class="ti ti-bolt"></i><span>Rock</span></div>
+        <div class="sidebar-item" data-genre="Indie"><i class="ti ti-leaf"></i><span>Indie</span></div>
+        <div class="sidebar-item" data-genre="Hip-Hop"><i class="ti ti-microphone"></i><span>Hip-Hop</span></div>
+        <div class="sidebar-item" data-genre="Dangdut"><i class="ti ti-star"></i><span>Dangdut</span></div>
+        <div class="sidebar-item" data-genre="Jazz"><i class="ti ti-piano"></i><span>Jazz</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Upload lagumu,<br><em>streaming gratis.</em></h1>
+        <p>Direct link siap pakai untuk Boombox SAMP server kamu.</p>
+        <button class="btn-hero" id="btn-hero-upload">
+          <i class="ti ti-upload"></i> Upload Sekarang
+        </button>
+      </div>
+      <div class="hero-visual">
+        <div class="vinyl">
+          <div class="vinyl-inner">
+            <i class="ti ti-music"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-genre="Semua">Semua</button>
+        <button class="chip" data-genre="Pop">Pop</button>
+        <button class="chip" data-genre="R&B">R&B</button>
+        <button class="chip" data-genre="Rock">Rock</button>
+        <button class="chip" data-genre="Indie">Indie</button>
+        <button class="chip" data-genre="Hip-Hop">Hip-Hop</button>
+        <button class="chip" data-genre="Dangdut">Dangdut</button>
+        <button class="chip" data-genre="Jazz">Jazz</button>
+      </div>
+      <div class="sort-select">
+        <select id="sort-select">
+          <option value="created_at">Terbaru</option>
+          <option value="plays">Terpopuler</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SONGS GRID -->
+    <section class="songs-section">
+      <div class="section-header">
+        <h2 id="section-title">Semua Lagu</h2>
+        <span class="song-count" id="song-count">— lagu</span>
+      </div>
+      <div class="songs-grid" id="songs-grid">
+        <div class="loading-state">
+          <i class="ti ti-loader-2 spin"></i>
+          <span>Memuat lagu...</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- PLAYER BAR -->
+<div class="player-bar" id="player-bar">
+  <div class="player-info">
+    <div class="player-thumb" id="p-thumb">
+      <i class="ti ti-music"></i>
+    </div>
+    <div class="player-meta">
+      <div class="player-title" id="p-title">Pilih lagu untuk diputar</div>
+      <div class="player-artist" id="p-artist">—</div>
+    </div>
+    <button class="btn-boombox-player" id="p-boombox-btn" style="display:none" title="Copy link boombox SAMP">
+      <i class="ti ti-device-gamepad-2"></i>
+      <span>SAMP</span>
+    </button>
+  </div>
+  <div class="player-controls">
+    <div class="control-buttons">
+      <button class="ctrl-btn" id="p-prev" aria-label="Sebelumnya"><i class="ti ti-player-skip-back"></i></button>
+      <button class="ctrl-btn play-btn" id="p-play" aria-label="Play/Pause"><i class="ti ti-player-play"></i></button>
+      <button class="ctrl-btn" id="p-next" aria-label="Berikutnya"><i class="ti ti-player-skip-forward"></i></button>
+    </div>
+    <div class="progress-row">
+      <span class="p-time" id="p-cur">0:00</span>
+      <div class="progress-track" id="p-track">
+        <div class="progress-fill" id="p-fill"></div>
+        <div class="progress-thumb" id="p-thumb-dot"></div>
+      </div>
+      <span class="p-time" id="p-dur">0:00</span>
+    </div>
+  </div>
+  <div class="player-vol">
+    <button class="ctrl-btn" id="p-mute" aria-label="Mute"><i class="ti ti-volume"></i></button>
+    <input type="range" id="vol-slider" min="0" max="100" value="80" step="1" />
+  </div>
+</div>
+
+<!-- HIDDEN AUDIO -->
+<audio id="audio-el"></audio>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3>Upload Lagu</h3>
+      <button class="modal-close" id="modal-close" aria-label="Tutup"><i class="ti ti-x"></i></button>
+    </div>
+
+    <!-- FORM -->
+    <div id="upload-form-wrap">
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".mp3,.wav,.ogg,.flac" />
+        <div class="drop-zone-content" id="drop-content">
+          <i class="ti ti-music-upload"></i>
+          <p>Klik atau seret file audio ke sini</p>
+          <span>MP3, WAV, OGG, FLAC — maks 50MB</span>
+        </div>
+        <div class="file-selected" id="file-selected" style="display:none">
+          <i class="ti ti-file-music"></i>
+          <div>
+            <div class="file-name" id="file-name-txt">—</div>
+            <div class="file-size" id="file-size-txt">—</div>
+          </div>
+          <button class="btn-clear-file" id="btn-clear-file" aria-label="Hapus file"><i class="ti ti-x"></i></button>
+        </div>
+      </div>
+
+      <div class="form-fields">
+        <div class="form-group">
+          <label for="inp-title">Judul Lagu <span class="required">*</span></label>
+          <input type="text" id="inp-title" placeholder="Masukkan judul lagu" maxlength="100" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-artist">Artis / Band <span class="required">*</span></label>
+            <input type="text" id="inp-artist" placeholder="Nama artis atau band" maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label for="inp-genre">Genre</label>
+            <select id="inp-genre">
+              <option>Pop</option>
+              <option>R&B</option>
+              <option>Rock</option>
+              <option>Indie</option>
+              <option>Hip-Hop</option>
+              <option>Dangdut</option>
+              <option>Jazz</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-submit" id="btn-submit">
+          <i class="ti ti-upload"></i> Upload Sekarang
+        </button>
+        <p class="upload-note">File audio akan disimpan di cloud dan menghasilkan direct link untuk boombox SAMP.</p>
+      </div>
+    </div>
+
+    <!-- UPLOADING STATE -->
+    <div class="upload-progress-wrap" id="upload-progress-wrap" style="display:none">
+      <div class="upload-anim">
+        <i class="ti ti-loader-2 spin"></i>
+      </div>
+      <p class="upload-status-text">Mengupload lagu...</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="upload-bar"></div>
+      </div>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="upload-success-wrap" id="upload-success-wrap" style="display:none">
+      <div class="success-icon"><i class="ti ti-circle-check"></i></div>
+      <h4>Lagu berhasil diupload!</h4>
+      <p class="success-sub">Link boombox SAMP kamu sudah siap:</p>
+      <div class="url-box" id="result-url-box">
+        <code id="result-url-text">—</code>
+        <button class="btn-copy-url" id="btn-copy-result">
+          <i class="ti ti-copy"></i>
+        </button>
+      </div>
+      <div class="samp-cmd-box">
+        <span class="samp-label">Command SAMP:</span>
+        <code id="result-samp-cmd">—</code>
+      </div>
+      <div class="success-actions">
+        <button class="btn-upload-another" id="btn-upload-another">
+          <i class="ti ti-plus"></i> Upload Lagi
+        </button>
+        <button class="btn-close-success" id="btn-close-success">Tutup</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

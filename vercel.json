@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/api/songs",  "destination": "/api/songs.js" },
+    { "source": "/api/upload", "destination": "/api/upload.js" },
+    { "source": "/api/play",   "destination": "/api/play.js" },
+    { "source": "/:filename.mp3",  "destination": "/api/audio.js?filename=:filename.mp3" },
+    { "source": "/:filename.wav",  "destination": "/api/audio.js?filename=:filename.wav" },
+    { "source": "/:filename.ogg",  "destination": "/api/audio.js?filename=:filename.ogg" },
+    { "source": "/:filename.flac", "destination": "/api/audio.js?filename=:filename.flac" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ]
+}
